@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package hokage;
+
+option go_package = "./proto";
+
+service HokageService {
+
+  rpc GetAkatsukiList (Empty) returns (AkatsukiList);
+
+  rpc ClaimReward (CaptureRequest) returns (RewardResponse);
+
+}
+
+message Empty {}
+
+message Akatsuki {
+
+  string name = 1;
+  int32 attack = 2;
+  int32 life = 3;
+  string state = 4;
+  int32 reward = 5;
+
+}
+
+message AkatsukiList {
+
+  repeated Akatsuki akatsukis = 1;
+
+}
+
+message CaptureRequest {
+
+  string team = 1;
+  string akatsuki = 2;
+
+}
+
+message RewardResponse {
+
+  int32 reward = 1;
+
+}

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package akatsuki;
+
+option go_package = "./proto";
+
+service AkatsukiService {
+
+  rpc StartCombat (CombatRequest) returns (CombatResult);
+
+}
+
+message CombatRequest {
+
+  string team = 1;
+  int32 attack = 2;
+  int32 life = 3;
+  string enemy = 4;
+
+}
+
+message CombatResult {
+
+  string result = 1;
+
+}
